@@ -144,24 +144,23 @@ IDENTIFIER  {LETTER}({LETTER}|{DIGIT})*
                             }
 
     /* Decimal integer literals carry their numeric value in yylval.number. */
-{DIGIT}+                    {
-                                char *endptr;
-                                long value;
+{DIGIT}+ {
+    char *endptr;
+    long value;
 
-                                errno = 0;
-                                value = strtol(yytext, &endptr, 10);
+    errno = 0;
+    value = strtol(yytext, &endptr, 10);
 
-                                if (errno == ERANGE || value > INT_MAX ||
-                                    value < INT_MIN || *endptr != '\0') {
-                                    report_lexical_error(
-                                        "integer literal is outside the supported range");
-                                    return 0;
-                                }
+    if (errno == ERANGE || *endptr != '\0') {
+        report_lexical_error(
+            "integer literal is outside the supported range"
+        );
+        return 0;
+    }
 
-                                yylval.number = (int)value;
-                                return NUMBER;
-                            }
-
+    yylval.number = value;
+    return NUMBER;
+}
     /* Single-character punctuation and operators are returned as character tokens. */
 [.,;=<>+*/()\-]             { return (unsigned char)yytext[0]; }
 
