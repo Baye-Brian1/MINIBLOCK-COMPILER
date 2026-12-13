@@ -1,0 +1,12 @@
+oconst limit = 3;
+var count;
+
+procedure step;
+  begin
+    count := count - 1
+  end;
+
+begin
+  count := limit;
+  while count > 0 do call step
+end.
