@@ -74,7 +74,7 @@ const_section:
 const_items:
     IDENT '=' NUMBER           { $$ = ast_list_append(ast_list_new(), ast_const_item($1, $3, MB_LOC(@$))); }
   | const_items ',' IDENT '=' NUMBER
-                               { $$ = ast_list_append($1, ast_const_item($3, MB_LOC(@$))); }
+                               { $$ = ast_list_append($1, ast_const_item($3, $5, MB_LOC(@$))); }
 ;
 
 var_section:
