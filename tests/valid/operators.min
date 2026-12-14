@@ -1,0 +1,11 @@
+var total, count;
+begin
+    total := 10 + 5 * 2;
+    count := total - 3;
+
+    if count >= 7 then
+        count := count / 2;
+
+    while count <> 0 do
+        count := count - 1;
+end.

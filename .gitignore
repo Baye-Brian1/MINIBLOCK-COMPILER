@@ -53,3 +53,7 @@ dkms.conf
 
 # debug information files
 *.dwo
+# Generated Flex and Bison files
+lex.yy.c
+parser.tab.c
+parser.tab.h

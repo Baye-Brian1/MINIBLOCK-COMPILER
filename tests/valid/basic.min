@@ -1,0 +1,4 @@
+var count;
+begin
+  count := 42;
+  end
