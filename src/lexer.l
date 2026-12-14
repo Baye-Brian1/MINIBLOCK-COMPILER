@@ -7,7 +7,7 @@
  *     IF, THEN, WHILE, DO, ASSIGN, LE, GE, NE, IDENT and NUMBER.
  *   - YYSTYPE contains:
  *         char *text;
- *         int number;
+ *         long number;
  *   - Bison locations are enabled with %locations.
  *
  * Keep this file in sync with the group's parser.y.
@@ -143,7 +143,7 @@ IDENTIFIER  {LETTER}({LETTER}|{DIGIT})*
                                 return IDENT;
                             }
 
-    /* Decimal integer literals carry their numeric value in yylval.number. */
+
 {DIGIT}+ {
     char *endptr;
     long value;
@@ -155,12 +155,14 @@ IDENTIFIER  {LETTER}({LETTER}|{DIGIT})*
         report_lexical_error(
             "integer literal is outside the supported range"
         );
-        return 0;
+
+        return (unsigned char)yytext[0];
     }
 
     yylval.number = value;
     return NUMBER;
 }
+
     /* Single-character punctuation and operators are returned as character tokens. */
 [.,;=<>+*/()\-]             { return (unsigned char)yytext[0]; }
 
