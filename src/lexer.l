@@ -156,7 +156,7 @@ IDENTIFIER  {LETTER}({LETTER}|{DIGIT})*
             "integer literal is outside the supported range"
         );
 
-        return (unsigned char)yytext[0];
+        return YYUNDEF;
     }
 
     yylval.number = value;
